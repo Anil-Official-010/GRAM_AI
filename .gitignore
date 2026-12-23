@@ -1,0 +1,33 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Android build outputs & Kotlin cache
+app/build/
+build/
+.kotlin/
+
+# Keystores & local secrets
+*.jks
+*.keystore
+
+# Large ML model files & training artifacts (>100 MB GitHub limit)
+*.tflite
+gramai_fraud_model/
+logs/
+wandb/
+
+# Firebase config (repo is Public)
+app/google-services.json

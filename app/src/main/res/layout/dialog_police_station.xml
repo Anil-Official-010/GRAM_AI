@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Police Station Details"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etPoliceName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Police Station Name"
+        android:padding="12dp"
+        android:background="@drawable/edit_text_bg"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etPoliceAddress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Address"
+        android:padding="12dp"
+        android:background="@drawable/edit_text_bg"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etPolicePhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Phone Number"
+        android:inputType="phone"
+        android:padding="12dp"
+        android:background="@drawable/edit_text_bg"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etPoliceEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:padding="12dp"
+        android:background="@drawable/edit_text_bg"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etPoliceJurisdiction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Jurisdiction Area"
+        android:padding="12dp"
+        android:background="@drawable/edit_text_bg"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:layout_marginBottom="12dp"/>
+
+</LinearLayout>

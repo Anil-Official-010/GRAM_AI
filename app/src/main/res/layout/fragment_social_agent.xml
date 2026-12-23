@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🤖 Social Broadcast Agent"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Description Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/card_bg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📢 Automatic Community Warning"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GramAI connects to your village social media. When a scam is intercepted, the AI agent auto-generates warning graphics and posts them to Instagram Reels / WhatsApp Status to alert other community members instantly."
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Settings Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/card_bg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚙️ Social Broadcast Config"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"
+                    android:layout_marginBottom="10dp"/>
+
+                <Switch
+                    android:id="@+id/swInstagram"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Auto-Post Blocked Scams to Instagram"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"/>
+
+                <Switch
+                    android:id="@+id/swWhatsapp"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Auto-Share Warning to Village WhatsApp Groups"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"/>
+
+                <Switch
+                    android:id="@+id/swGraphics"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Generate High-Quality Graphic Templates"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:checked="true"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Live Reel Preview Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/card_bg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📱 Live Reel Graphic Card Preview"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"
+                    android:layout_marginBottom="10dp"/>
+
+                <!-- Smartphone Screen Wrapper -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="380dp"
+                    android:background="#050F08"
+                    android:padding="4dp">
+
+                    <!-- Inner Graphic Design Card (styled dark neon green with gold border) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:padding="14dp"
+                        android:background="@drawable/bg_scammer_blocked">
+
+                        <!-- Top Header with Sirens -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🚨"
+                                android:textSize="32sp" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="SCAMMER"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#FFD700"
+                                    android:letterSpacing="0.1" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="BLOCKED"
+                                    android:textSize="24sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#FFD700"
+                                    android:letterSpacing="0.1" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🚨"
+                                android:textSize="32sp" />
+                        </LinearLayout>
+
+                        <!-- Target Area with Neon Green Text -->
+                        <TextView
+                            android:id="@+id/tvReelVillage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📍 Target Area: Indiranagar Village"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#00FF66"
+                            android:gravity="center"
+                            android:layout_marginBottom="2dp" />
+
+                        <!-- Faint Map Reference Overlay -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="[Bengaluru Region Area Map - 12.9716° N, 77.5946° E]"
+                            android:textSize="8sp"
+                            android:textColor="#30A070"
+                            android:gravity="center"
+                            android:layout_marginBottom="10dp" />
+
+                        <!-- Intercepted Scam Content Card -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_intercepted_card"
+                            android:padding="12dp"
+                            android:layout_marginBottom="10dp">
+
+                            <TextView
+                                android:id="@+id/tvReelSender"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="From Intercepted Number: +91 98765 43210"
+                                android:textSize="11sp"
+                                android:textColor="#B0C0B5"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvReelMessage"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Urgent: Your Electricity bill has not been updated. Click to pay now http://electricity-update.com/bill or power will be disconnected."
+                                android:textSize="13sp"
+                                android:textColor="#FFFFFF"
+                                android:layout_marginTop="6dp"
+                                android:lineSpacingMultiplier="1.2" />
+                        </LinearLayout>
+
+                        <!-- Footer Layout with Shield Logo and IG Handle -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="8dp">
+
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/ic_logo_vector" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:layout_marginStart="8dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Secured &amp; Stopped by GramAI"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#03DAC5" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📸 @GramAI_Security"
+                                    android:textSize="10sp"
+                                    android:textColor="#A0B0A5" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Bottom Yellow/Gold Warning Banner -->
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Do not click links. Alert your neighbors!"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFD700"
+                            android:gravity="center"
+                            android:padding="4dp"
+                            android:layout_marginBottom="4dp" />
+
+                        <!-- Mock Report & Share Buttons Panel -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="24dp"
+                            android:orientation="horizontal"
+                            android:gravity="center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Report"
+                                android:textSize="10sp"
+                                android:textColor="#B0C0B5"
+                                android:layout_marginEnd="20dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🔗 Share"
+                                android:textSize="10sp"
+                                android:textColor="#B0C0B5"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </FrameLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Post Action Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/card_bg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:gravity="center">
+
+                <Button
+                    android:id="@+id/btnTestPost"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="🎬 Generate &amp; Post Test Reel"
+                    android:textColor="@color/text_white"
+                    android:backgroundTint="@color/primary"/>
+
+                <ProgressBar
+                    android:id="@+id/pbPost"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/tvPostStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Published Streams Feed -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📺 Active Social Broadcast Streams"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:id="@+id/llSocialFeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+    </LinearLayout>
+</ScrollView>

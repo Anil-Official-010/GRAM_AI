@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GramAI</string>
+    <string name="welcome">Welcome to GramAI</string>
+    <string name="protect_village">Protect Your Village from Scams</string>
+    <string name="enter_mobile">Enter Mobile Number</string>
+    <string name="get_otp">Get OTP</string>
+    <string name="verify_otp">Verify &amp; Continue</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="terms_text">By continuing, you agree to our Terms &amp; Privacy Policy</string>
+
+    <!-- Location Screen -->
+    <string name="enable_location">Enable Location</string>
+    <string name="location_message">We need your location to find your village and show alerts in your language</string>
+    <string name="enable_gps">Enable GPS</string>
+    <string name="manual_pincode">Enter Pincode Manually</string>
+    <string name="detecting_location">Detecting your location...</string>
+    <string name="location_found">Location found!</string>
+    <string name="enter_pincode_hint">Enter 6-digit pincode</string>
+    <string name="continue_btn">Continue</string>
+
+    <!-- Village Group Screen -->
+    <string name="your_village">Your Village</string>
+    <string name="select_or_create">Select or create your village group</string>
+    <string name="create_new_village">Create New Village Group</string>
+    <string name="enter_village_name">Enter Village Name</string>
+    <string name="join_village">Join Village</string>
+    <string name="creating">Creating...</string>
+    <string name="joining">Joining...</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">GramAI Dashboard</string>
+    <string name="scams_blocked">Scams Blocked</string>
+    <string name="messages_scanned">Messages Scanned</string>
+    <string name="check_message">🔍 Check Message</string>
+    <string name="message_placeholder">Paste suspicious message here...</string>
+    <string name="check_for_scam">Check for Scam</string>
+    <string name="recent_alerts">🚨 Recent Alerts in Your Village</string>
+    <string name="no_alerts">No recent alerts</string>
+    <string name="scam_detected">⚠️ SCAM DETECTED!</string>
+    <string name="report_scam">Report Scam</string>
+    <string name="report_help">Help your community stay safe</string>
+    <string name="home">Home</string>
+    <string name="alerts">Alerts</string>
+    <string name="stats">Stats</string>
+    <string name="profile">Profile</string>
+    <string name="village_members">Village Members</string>
+
+    <!-- Scam Detection Results -->
+    <string name="definitely_scam">🚨 DEFINITELY A SCAM!</string>
+    <string name="likely_scam">⚠️ VERY LIKELY A SCAM</string>
+    <string name="possible_scam">⚠️ POSSIBLE SCAM</string>
+    <string name="risk_level">Risk Level: %d%%</string>
+    <string name="message_safe">✅ Message appears safe</string>
+    <string name="logout">Logout</string>
+</resources>

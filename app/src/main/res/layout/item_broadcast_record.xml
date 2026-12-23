@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/card_bg"
+    android:layout_marginBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top Row (Scam Type & Status) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvScamType"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="KYC Scam Alert"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/danger" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🟢 DELIVERED"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#388E3C"
+                android:background="#15388E3C"
+                android:padding="4dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Message/Warning Body -->
+        <TextView
+            android:id="@+id/tvAlertMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="A new KYC Scam was blocked on a villager's phone! Warning: 'SBI Expired, click here'"
+            android:textSize="13sp"
+            android:textColor="@color/text_primary"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Details (Village & Recipients Count) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvVillageName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍 Rampur"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:textStyle="bold"/>
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="4dp"
+                android:background="@color/gray_dark"
+                android:layout_marginHorizontal="8dp"/>
+
+            <TextView
+                android:id="@+id/tvRecipientCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="👥 148 recipients warned"
+                android:textSize="12sp"
+                android:textColor="@color/primary"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- Time stamp -->
+        <TextView
+            android:id="@+id/tvTimestamp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="May 19, 2026 at 6:45 PM"
+            android:textSize="11sp"
+            android:textColor="@color/text_hint"
+            android:layout_marginTop="6dp"/>
+
+        <!-- Recipients Names (Expanded details) -->
+        <TextView
+            android:id="@+id/tvRecipientsList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Recipients: Ramesh K., Sunita D., Rajesh M."
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginTop="10dp"
+            android:padding="8dp"
+            android:background="@color/gray_light"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
