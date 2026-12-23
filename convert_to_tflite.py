@@ -1,45 +1,60 @@
+import os
+
 import tensorflow as tf
 from transformers import TFDistilBertForSequenceClassification
-import os
+
+MODEL_PATH = "./gramai_fraud_model"
+OUTPUT_TFLITE_PATH = "gramai_fraud_model.tflite"
+MAX_LENGTH = 128
+QUANTIZE_DYNAMIC = True
 
 print("Starting TFLite Conversion...")
 
-model_path = "./gramai_fraud_model"
+if not os.path.exists(MODEL_PATH):
+    raise SystemExit(
+        f"Error: Could not find trained model at {MODEL_PATH}. Please run train_gramai.py first."
+    )
 
-if not os.path.exists(model_path):
-    print(f"Error: Could not find trained model at {model_path}. Please run train_gramai.py first.")
-    exit(1)
-
-# Load the trained model into TensorFlow
+# Load the trained PyTorch checkpoint into TensorFlow
 print("Loading model from PyTorch into TensorFlow...")
-# We use from_pt=True because we trained it using PyTorch in train_gramai.py
 try:
-    model = TFDistilBertForSequenceClassification.from_pretrained(model_path, from_pt=True)
+    model = TFDistilBertForSequenceClassification.from_pretrained(MODEL_PATH, from_pt=True)
 except Exception as e:
-    print("Error loading model. Ensure you have the PyTorch model saved.", e)
-    exit(1)
+    raise SystemExit(f"Error loading model from {MODEL_PATH}: {e}")
 
-# Create a concrete function for TFLite conversion
-print("Tracing the model...")
-callable_model = tf.function(model.call)
+# Trace with fixed [1, 128] shape matching ScamDetector.kt on Android
+print(f"Tracing the model with max_length={MAX_LENGTH}...")
+callable_model = tf.function(
+    lambda input_ids, attention_mask: model(
+        input_ids=input_ids,
+        attention_mask=attention_mask,
+        training=False,
+    ).logits
+)
 concrete_func = callable_model.get_concrete_function(
-    input_ids=tf.TensorSpec([None, 128], tf.int32, name="input_ids"),
-    attention_mask=tf.TensorSpec([None, 128], tf.int32, name="attention_mask")
+    input_ids=tf.TensorSpec([1, MAX_LENGTH], tf.int32, name="input_ids"),
+    attention_mask=tf.TensorSpec([1, MAX_LENGTH], tf.int32, name="attention_mask"),
 )
 
 # Convert to TFLite
 print("Converting to TFLite...")
 converter = tf.lite.TFLiteConverter.from_concrete_functions([concrete_func])
 converter.target_spec.supported_ops = [
-    tf.lite.OpsSet.TFLITE_BUILTINS, # enable TensorFlow Lite ops.
-    tf.lite.OpsSet.SELECT_TF_OPS # enable TensorFlow ops.
+    tf.lite.OpsSet.TFLITE_BUILTINS,
+    tf.lite.OpsSet.SELECT_TF_OPS,
 ]
+if QUANTIZE_DYNAMIC:
+    print("Applying dynamic-range quantization to reduce APK asset size...")
+    converter.optimizations = [tf.lite.Optimize.DEFAULT]
+
 tflite_model = converter.convert()
 
-# Save the TFLite model
-output_tflite_path = "gramai_fraud_model.tflite"
-with open(output_tflite_path, "wb") as f:
+with open(OUTPUT_TFLITE_PATH, "wb") as f:
     f.write(tflite_model)
 
-print(f"Conversion Complete! Saved to {output_tflite_path}.")
-print("You can now place this file into your Android App's 'assets' folder.")
+size_mb = os.path.getsize(OUTPUT_TFLITE_PATH) / (1024 * 1024)
+print(f"Conversion Complete! Saved to {OUTPUT_TFLITE_PATH} ({size_mb:.1f} MB).")
+print(
+    "Copy gramai_fraud_model.tflite (and gramai_fraud_model/vocab.txt if updated) "
+    "into app/src/main/assets/."
+)

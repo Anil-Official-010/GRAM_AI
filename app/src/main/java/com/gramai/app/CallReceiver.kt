@@ -58,8 +58,8 @@ class CallReceiver : BroadcastReceiver() {
         try {
             val telecomManager = context.getSystemService(Context.TELECOM_SERVICE) as TelecomManager
             
-            // Check ANSWER_PHONE_CALLS permission
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // Check ANSWER_PHONE_CALLS permission (TelecomManager.endCall requires API 28 / Android P)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 if (context.checkSelfPermission(android.Manifest.permission.ANSWER_PHONE_CALLS) == PackageManager.PERMISSION_GRANTED) {
                     telecomManager.endCall()
                     Log.d(TAG, "Successfully rejected the call programmatically using TelecomManager.")

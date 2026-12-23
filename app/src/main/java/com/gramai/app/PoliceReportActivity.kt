@@ -144,7 +144,7 @@ class PoliceReportActivity : AppCompatActivity() {
             { _, hour, minute ->
                 val ampm = if (hour >= 12) "PM" else "AM"
                 val hour12 = if (hour % 12 == 0) 12 else hour % 12
-                selectedTime = String.format("%02d:%02d %s", hour12, minute, ampm)
+                selectedTime = String.format(java.util.Locale.getDefault(), "%02d:%02d %s", hour12, minute, ampm)
                 btnTime.text = "🕐 Time: $selectedTime"
             },
             calendar.get(Calendar.HOUR_OF_DAY),
